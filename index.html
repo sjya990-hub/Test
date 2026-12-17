@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مجمع تحديات العلوم — ابتدائية أم كلثوم بنت عقبة</title>
+<style>
+  :root {
+    --bg: #f4f8fc;
+    --card: #ffffff;
+    --primary: #0f4c81;
+    --primary-dark: #093256;
+    --accent: #0d9488;
+    --accent-light: #ccfbf1;
+    --gold: #d97706;
+    --gold-bg: #fef3c7;
+    --silver: #64748b;
+    --silver-bg: #f1f5f9;
+    --bronze: #b45309;
+    --bronze-bg: #ffedd5;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 18px;
+    --shadow: 0 10px 28px rgba(15, 76, 129, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    background: linear-gradient(160deg, #eef6ff 0%, #f8fafc 55%, #ecfdf5 100%);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+    padding: 18px 12px 48px;
+  }
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+  .topbar {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e6091 60%, var(--accent) 100%);
+    color: #fff;
+    border-radius: 22px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .topbar h1 { font-size: 1.45rem; font-weight: 800; margin-bottom: 4px; }
+  .topbar p { font-size: 0.92rem; opacity: 0.94; }
+  .controls-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .pill-btn {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .pill-btn:hover { background: rgba(255,255,255,0.28); }
+  .pill-btn.active { background: #fff; color: var(--primary); }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .hidden { display: none !important; }
+
+  .section-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; color: var(--text); }
+  input[type="text"], select {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid #cbd5e1;
+    font-size: 0.96rem;
+    font-family: inherit;
+    background: #fff;
+  }
+  input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+  }
+
+  .challenges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .ch-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+    background: #fafcff;
+  }
+  .ch-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .ch-card.selected { border-color: var(--primary); background: #eff6ff; }
+  .ch-badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-light);
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .ch-card h3 { font-size: 1rem; color: var(--primary-dark); margin-bottom: 4px; }
+  .ch-card p { font-size: 0.84rem; color: var(--muted); }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 11px 18px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover { background: var(--primary-dark); }
+  .btn-accent { background: var(--accent); color: #fff; }
+  .btn-accent:hover { filter: brightness(0.94); }
+  .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+  .btn-outline:hover { background: #eff6ff; }
+  .btn-soft { background: #f1f5f9; color: var(--text); }
+  .btn-soft:hover { background: #e2e8f0; }
+
+  .hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    padding: 12px 16px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+  }
+  .hud-item { font-weight: 800; font-size: 0.92rem; }
+  .hud-item span { color: var(--primary); }
+
+  .progress-wrap {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 18px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--primary));
+    transition: width 0.3s ease;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .domain-tag {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .options-list {
+    display: grid;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .opt-btn {
+    text-align: right;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    transition: 0.18s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+  .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+
+  .feedback-box {
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    font-size: 0.94rem;
+    border: 1px solid transparent;
+  }
+  .feedback-box.ok { background: var(--success-bg); border-color: #86efac; color: #14532d; }
+  .feedback-box.bad { background: var(--danger-bg); border-color: #fca5a5; color: #7f1d1d; }
+  .feedback-box.hint { background: #fffbeb; border-color: #fde68a; color: #78350f; }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .podium {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0 18px;
+  }
+  .pod-card {
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    border: 2px solid var(--border);
+  }
+  .pod-1 { background: var(--gold-bg); border-color: #f59e0b; }
+  .pod-2 { background: var(--silver-bg); border-color: #94a3b8; }
+  .pod-3 { background: var(--bronze-bg); border-color: #d97706; }
+  .pod-rank { font-size: 1.5rem; font-weight: 900; }
+  .pod-name { font-size: 1.05rem; font-weight: 800; margin: 4px 0; }
+  .pod-score { font-size: 0.9rem; font-weight: 700; color: var(--muted); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+  }
+  th { background: #f1f5f9; color: var(--primary-dark); font-weight: 800; }
+
+  .cert {
+    border: 4px double var(--primary);
+    border-radius: 20px;
+    padding: 26px;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+    text-align: center;
+    margin-top: 16px;
+  }
+  .cert h2 { color: var(--primary); font-size: 1.5rem; margin-bottom: 8px; }
+  .cert-name { font-size: 1.4rem; font-weight: 900; color: var(--accent); margin: 10px 0; }
+  .cert-sigs {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 22px;
+    font-weight: 800;
+    font-size: 0.95rem;
+  }
+
+  @media print {
+    body { background: #fff; padding: 0; }
+    .no-print { display: none !important; }
+    .card { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="topbar no-print">
+    <div>
+      <h1>مجمع تحديات العلوم — الصف الرابع الابتدائي</h1>
+      <p>ابتدائية أم كلثوم بنت عقبة بالرياض | 30 سؤالاً تطبيقياً في العلوم</p>
+    </div>
+    <div class="controls-row">
+      <button class="pill-btn active" id="navStartBtn" onclick="showScreen('start')">الرئيسية</button>
+      <button class="pill-btn" id="navBoardBtn" onclick="showScreen('board')">المراكز الأولى</button>
+      <button class="pill-btn" id="soundBtn" onclick="toggleSound()">الصوت: مفعل</button>
+    </div>
+  </header>
+
+  <!-- SCREEN 1: START -->
+  <section id="screenStart" class="card">
+    <div class="section-title">تسجيل بيانات البطلة واختيار التحدي</div>
+    <div class="form-grid">
+      <div>
+        <label for="studentName">اسم الطالبة</label>
+        <input type="text" id="studentName" placeholder="اكتبي اسمكِ الثلاثي هنا...">
+      </div>
+      <div>
+        <label for="studentClass">الشعبة / الفصل</label>
+        <select id="studentClass">
+          <option value="رابع (1)">رابع (1)</option>
+          <option value="رابع (2)">رابع (2)</option>
+          <option value="رابع (3)">رابع (3)</option>
+          <option value="رابع (4)">رابع (4)</option>
+        </select>
+      </div>
+    </div>
+
+    <label>اختاري مسار التحدي:</label>
+    <div class="challenges-grid">
+      <div class="ch-card selected" data-mode="all" onclick="selectMode('all', this)">
+        <span class="ch-badge">المجمع الكامل (30 سؤالاً)</span>
+        <h3>الرحلة الشاملة للتحديات الثلاثة</h3>
+        <p>يجمع جميع التحديات الثلاثة في تجربة متواصلة لحصد أعلى النقاط وتصدر المراكز.</p>
+      </div>
+      <div class="ch-card" data-mode="c1" onclick="selectMode('c1', this)">
+        <span class="ch-badge">التحدي الأول (10 أسئلة)</span>
+        <h3>مختبر أبطال العلوم</h3>
+        <p>حالات المادة، القوى، الكهرباء، الطاقة، طبقات الأرض، الصخور، دورة الماء، والطقس.</p>
+      </div>
+      <div class="ch-card" data-mode="c2" onclick="selectMode('c2', this)">
+        <span class="ch-badge">التحدي الثاني (10 أسئلة)</span>
+        <h3>رحلة مستكشفات العلوم</h3>
+        <p>الصوت، الضوء، المغناطيس، الحرارة، التجوية والتعرية، التكيّف، والسلاسل الغذائية.</p>
+      </div>
+      <div class="ch-card" data-mode="c3" onclick="selectMode('c3', this)">
+        <span class="ch-badge">التحدي الثالث (10 أسئلة)</span>
+        <h3>تحدي عبقريات العلوم</h3>
+        <p>الاحتكاك، الجاذبية، الظلال، المخاليط، الفصول الأربعة، الأحافير، والبناء الضوئي.</p>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button class="btn btn-primary" onclick="startGame()">ابدئي التحدي الآن</button>
+      <button class="btn btn-outline" onclick="showScreen('board')">عرض لوحة المراكز الأولى</button>
+    </div>
+    <div id="startError" class="feedback-box bad hidden" style="margin-top:12px;"></div>
+  </section>
+
+  <!-- SCREEN 2: QUIZ -->
+  <section id="screenQuiz" class="card hidden">
+    <div class="hud">
+      <div class="hud-item">البطلة: <span id="hudName">-</span></div>
+      <div class="hud-item">السؤال: <span id="hudIndex">1 / 10</span></div>
+      <div class="hud-item">النقاط: <span id="hudScore">0</span></div>
+      <div class="hud-item">السلسلة: <span id="hudStreak">0</span></div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="q-meta">
+      <span class="domain-tag" id="qDomain">المجال</span>
+      <button class="btn btn-soft" id="hintBtn" onclick="showHint()">تلميح ذكي</button>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div class="options-list" id="optionsList"></div>
+
+    <div id="hintBox" class="feedback-box hint hidden"></div>
+    <div id="feedbackBox" class="feedback-box hidden"></div>
+
+    <div class="action-bar">
+      <button class="btn btn-soft" onclick="confirmExit()">العودة للرئيسية</button>
+      <button class="btn btn-accent hidden" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: RESULT & CERTIFICATE -->
+  <section id="screenResult" class="card hidden">
+    <div class="section-title">نتيجة التحدي وشهادة الإتمام</div>
+    <div id="summaryBanner" class="feedback-box ok"></div>
+
+    <div class="action-bar no-print" style="margin-bottom:14px;">
+      <button class="btn btn-primary" onclick="startGame()">إعادة التحدي</button>
+      <button class="btn btn-accent" onclick="showScreen('board')">لوحة المراكز الأولى</button>
+      <button class="btn btn-outline" onclick="window.print()">طباعة الشهادة</button>
+    </div>
+
+    <div class="cert" id="certificateBox">
+      <h2>شهادة تفوق وتميز في مادة العلوم</h2>
+      <p>تمنح إدارة <strong>ابتدائية أم كلثوم بنت عقبة بالرياض</strong> هذه الشهادة للطالبة المتميزة:</p>
+      <div class="cert-name" id="certName">-</div>
+      <p id="certDetails">أتمّت بنجاح تحديات مادة العلوم للصف الرابع الابتدائي وحققت نتيجة مميزة.</p>
+      <div class="cert-sigs">
+        <div>معلمة العلوم: أ. نوف المطيري</div>
+        <div>مديرة المدرسة: أ. خلود القحطاني</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: LEADERBOARD -->
+  <section id="screenBoard" class="card">
+    <div class="section-title">لوحة المراكز الأولى</div>
+    <p style="color:var(--muted); font-size:0.92rem; margin-bottom:10px;">
+      يتم ترتيب المراكز حسب النسبة المئوية للإتقان ثم إجمالي النقاط المكتسبة.
+    </p>
+
+    <div class="podium" id="podiumBox"></div>
+
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>المركز</th>
+            <th>اسم الطالبة</th>
+            <th>الشعبة</th>
+            <th>المسار</th>
+            <th>النتيجة</th>
+            <th>النقاط</th>
+          </tr>
+        </thead>
+        <tbody id="boardBody"></tbody>
+      </table>
+    </div>
+
+    <div class="action-bar no-print" style="margin-top:16px;">
+      <button class="btn btn-primary" onclick="showScreen('start')">البدء / إضافة نتيجة جديدة</button>
+      <button class="btn btn-soft" onclick="resetBoard()">مسح السجل المحلي</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const QUESTIONS = [
+  // Challenge 1: Lab Heroes (10)
+  { ch: "التحدي الأول", domain: "العلوم الفيزيائية", q: "عند انصهار مكعب ثلج ليتحول إلى ماء سائل ثم يتبخر بالتسخين، ما نوع التغير الذي يطرأ على المادة؟", opts: ["تغير فيزيائي لا يغير نوع المادة", "تغير كيميائي ينتج مادة جديدة", "تغير في كتلة الذرات فقط", "تغير دائم لا يمكن عكسه"], ans: 0, hint: "تذكري أن الماء يبقى ماءً في الحالات الصلبة والسائلة والغازية.", exp: "الانصهار والتبخر تغيران فيزيائيان يغيران حالة المادة وشكلها دون تغيير تركيبها الكيميائي." },
+  { ch: "التحدي الأول", domain: "العلوم الفيزيائية", q: "أي عبارة تصف أثر زيادة الكتلة على حركة جسم يُدفع بنفس القوة؟", opts: ["يصبح تحريكه أسهل وأسرع", "يحتاج قوة أكبر لتغيير سرعته", "تتوقف الجاذبية عن التأثير فيه", "يفقد سرعته فوراً دون احتكاك"], ans: 1, hint: "فكري في دفع عربة فارغة مقارنة بعربة مليئة بالكتب الثقيلة.", exp: "زيادة الكتلة تعني قصوراً ذاتياً أكبر، فيتطلب تغيير حالة حركتها قوة أكبر." },
+  { ch: "التحدي الأول", domain: "العلوم الفيزيائية", q: "ما الشرط الأساسي لكي يضيء المصباح في دائرة كهربائية بسيطة؟", opts: ["أن يكون السلك مصنوعاً من البلاستيك", "أن يكون مسار التيار مغلقاً ومتصلاً", "أن تُفصل البطارية عن أحد الطرفين", "أن يُفتح المفتاح الكهربائي"], ans: 1, hint: "الكهرباء تحتاج طريقاً كاملاً متصلاً من القطب إلى القطب الآخر.", exp: "تحتاج الدائرة الكهربائية إلى مسار مغلق متصل لكي يسري التيار الكهربائي." },
+  { ch: "التحدي الأول", domain: "العلوم الفيزيائية", q: "عند ضغط نابض (زنبرك) ثم تركه لينطلق، ما تحول الطاقة الأساسي؟", opts: ["من طاقة حركية إلى طاقة ضوئية", "من طاقة وضع إلى طاقة حركية", "من طاقة حرارية إلى نووية", "من طاقة صوتية إلى مغناطيسية"], ans: 1, hint: "الطاقة المختزنة في النابض المضغوط هي طاقة وضع.", exp: "تُختزن الطاقة كطاقة وضع في النابض المضغوط وتتحول إلى طاقة حركية عند انطلاقه." },
+  { ch: "التحدي الأول", domain: "علوم الأرض", q: "ما الطبقة التي تقع مباشرة أسفل القشرة الأرضية؟", opts: ["اللب الداخلي", "الستار", "الغلاف الجوي", "اللب الخارجي"], ans: 1, hint: "تقع بين القشرة الأرضية واللب الخارجي وهي الأسمك.", exp: "طبقة الستار تقع مباشرة تحت القشرة الأرضية وتمثل الجزء الأكبر من حجم الأرض." },
+  { ch: "التحدي الأول", domain: "علوم الأرض", q: "كيف تتكون الصخور الرسوبية غالباً؟", opts: ["بتبريد الصهارة بسرعة تحت الماء", "بتراكم الرواسب وتماسكها عبر الزمن", "بالتبخر السريع لمياه البحار", "بتحول المعادن المغناطيسية فقط"], ans: 1, hint: "ابحثي عن كلمة (الرواسب) أو (الطبقات).", exp: "تتكون الصخور الرسوبية عندما تترسب فتات الصخور والمواد العضوية وتنضغط وتتماسك." },
+  { ch: "التحدي الأول", domain: "علوم الأرض", q: "ما العملية التي تلي تكاثف بخار الماء وتكون الغيوم في دورة الماء؟", opts: ["التبخر", "الهطول", "التجمد في باطن الأرض", "الترشيح الصخري"], ans: 1, hint: "عندما تثقل قطرات الماء في الغيوم ماذا يحدث؟", exp: "بعد تكاثف بخار الماء وتكون الغيوم يحدث الهطول على شكل مطر أو ثلج أو برد." },
+  { ch: "التحدي الأول", domain: "علوم الأرض", q: "ما الفرق الأساسي بين الطقس والمناخ؟", opts: ["الطقس حالة الجو لفترة طويلة والطقس قصير", "الطقس حالة الجو القصيرة والمناخ نمط طويل الأمد", "المناخ يصف الرياح فقط والطقس الحرارة فقط", "لا يوجد فرق بينهما في العلوم"], ans: 1, hint: "المناخ يُقاس على مدى سنوات طويلة، بينما الطقس يتغير يومياً.", exp: "الطقس هو حالة الجو في مكان وزمان قصيرين، أما المناخ فهو متوسط حالة الطقس لفترات طويلة." },
+  { ch: "التحدي الأول", domain: "علم الأحياء", q: "إذا قلّ عدد الحشرات آكلة الأعشاب في نظام بيئي، فما الأثر المباشر المحتمل على الأعشاب؟", opts: ["تزداد الأعشاب غالباً لقلة من يتغذى عليها", "تموت جميع الأعشاب فوراً", "تتحول الأعشاب إلى حيوانات مفترسة", "يتوقف البناء الضوئي في المنطقة"], ans: 0, hint: "فكري في العلاقة بين المفترس أو المستهلك والنبات.", exp: "بانخفاض أعداد المستهلكات التي تتغذى على النباتات يقل الضغط عليها فتزداد غالباً." },
+  { ch: "التحدي الأول", domain: "علم الأحياء", q: "ما دور مرحلة الشرنقة في دورة حياة الفراشة؟", opts: ["تساعد الفراشة على الطيران لمسافات طويلة", "تحمي اليرقة أثناء تحولها إلى فراشة مكتملة", "تنتج الغذاء بالبناء الضوئي", "تضع البيض في الماء"], ans: 1, hint: "هي مرحلة تحول داخل غلاف واقٍ.", exp: "الشرنقة غلاف واقٍ تمر داخله اليرقة بمرحلة تحول كاملة لتصبح فراشة." },
+
+  // Challenge 2: Explorers (10)
+  { ch: "التحدي الثاني", domain: "العلوم الفيزيائية", q: "بماذا يرتبط حدوث الصوت في الأجسام المختلفة؟", opts: ["باهتزاز الأجسام", "ببرودة الهواء الشديدة", "بغياب الوسط المادي", "بالمجال المغناطيسي فقط"], ans: 0, hint: "عندما تنقرين على وتر أو مسطرة، ماذا تلاحظين؟", exp: "ينشأ الصوت نتيجة اهتزاز الأجسام وانتقال هذه الاهتزازات عبر الوسط." },
+  { ch: "التحدي الثاني", domain: "العلوم الفيزيائية", q: "أي المواد التالية تُعد أفضل موصلاً للحرارة؟", opts: ["الخشب الجاف", "النحاس", "الفلين", "الصوف"], ans: 1, hint: "المعادن عادةً توصل الحرارة أسرع من العوازل.", exp: "النحاس فلز موصل جيد للحرارة، بينما الخشب والفلين والصوف مواد عازلة نسبياً." },
+  { ch: "التحدي الثاني", domain: "العلوم الفيزيائية", q: "ماذا يحدث عندما نقرّب قطبين مغناطيسيين متشابهين (شمالي مع شمالي)؟", opts: ["يتجاذبان بقوة", "يتنافران", "يفقدان المغناطيسية", "ينصهران"], ans: 1, hint: "الأقطاب المتشابهة تبتعد، والمختلفة تتجاذب.", exp: "الأقطاب المغناطيسية المتشابهة تتنافر، والمختلفة تتجاذب." },
+  { ch: "التحدي الثاني", domain: "العلوم الفيزيائية", q: "لماذا نرى صورتنا في المرآة المستوية بوضوح؟", opts: ["لأن الضوء ينكسر ويمتص بالكامل", "لأن سطحها الأملس يعكس الضوء بانتظام", "لأن المرآة تولد ضوءاً ذاتياً", "لأنها مادة معتمة خشنة"], ans: 1, hint: "السطح المصقول الأملس يعطي انعكاساً منتظماً.", exp: "الأسطح الملساء اللامعة مثل المرايا تعكس الأشعة الضوئية بانتظام فتتكوّن صورة واضحة." },
+  { ch: "التحدي الثاني", domain: "علوم الأرض", q: "ما العملية التي تفتت الصخور وتكسرها إلى قطع أصغر بفعل الماء أو الرياح أو الحرارة؟", opts: ["التجوية", "الانصهار", "التكثف", "الترسيب البركاني"], ans: 0, hint: "تفتيت الصخور هو الخطوة الأولى قبل نقلها.", exp: "التجوية هي عملية تفتيت الصخور وتكسيرها إلى قطع أصغر بفعل العوامل الطبيعية." },
+  { ch: "التحدي الثاني", domain: "علوم الأرض", q: "ما المقصود بعملية (التعرية)؟", opts: ["نقل الفتات الصخري والتربة من مكان لآخر", "تكون الغيوم في السماء", "حركة القمر حول الأرض", "تجمد الماء في الأنابيب"], ans: 0, hint: "الفرق بين التجوية والتعرية: التجوية تفتيت، والتعرية نقل.", exp: "التعرية هي انتقال الفتات الصخري والتربة بفعل الرياح أو المياه الجارية أو الجاذبية." },
+  { ch: "التحدي الثاني", domain: "علوم الأرض", q: "ما سبب تعاقب الليل والنهار على الأرض؟", opts: ["دوران الأرض حول محورها أمام الشمس", "دوران الشمس حول الأرض كل ساعة", "تغير حجم القمر يومياً", "سقوط الأمطار الموسمية"], ans: 0, hint: "فكري في دوران الأرض حول نفسها مرة كل 24 ساعة.", exp: "ينتج تعاقب الليل والنهار عن دوران الأرض حول محورها فتواجه الشمس نصفها وتبتعد عن النصف الآخر." },
+  { ch: "التحدي الثاني", domain: "علوم الأرض", q: "أي من التالي يُعد مورداً طبيعياً متجدداً؟", opts: ["الطاقة الشمسية", "الفحم الحجري", "النفط الخام", "الغاز الطبيعي"], ans: 0, hint: "مورد يتجدد باستمرار ولا ينفد بالاستخدام العادي.", exp: "الطاقة الشمسية والرياح والماء المتجدد موارد متجددة، بينما الوقود الأحفوري غير متجدد." },
+  { ch: "التحدي الثاني", domain: "علم الأحياء", q: "أي مثال يوضح (تكيفاً تركيبياً) لدى الحيوان؟", opts: ["امتلاك الجمل خفاً عريضاً للمشي على الرمال", "هجرة الطيور بحثاً عن الدفء", "اختباء الحيوان ليلاً من الحرارة", "تعلم الحيوان فتح باب"], ans: 0, hint: "التكيف التركيبي صفة في جسم الكائن الحي أو تركيبه.", exp: "الخف العريض تركيب جسدي يساعد الجمل على عدم الغوص في رمال الصحراء." },
+  { ch: "التحدي الثاني", domain: "علم الأحياء", q: "في السلسلة الغذائية: (عشب ← أرنب ← ثعلب)، ماذا يُسمى الأرنب؟", opts: ["منتجاً", "مستهلكاً أولاً", "محللاً", "مصدر طاقة ضوئية"], ans: 1, hint: "العشب منتج، والحيوان الذي يتغذى عليه مباشرة هو المستهلك الأول.", exp: "الأرنب مستهلك أول لأنه يتغذى مباشرة على النباتات (المنتجات)." },
+
+  // Challenge 3: Geniuses (10)
+  { ch: "التحدي الثالث", domain: "العلوم الفيزيائية", q: "ما القوة التي تعيق حركة الأجسام وتولد حرارة غالباً عند تلامس سطحين؟", opts: ["قوة الاحتكاك", "الجاذبية الأرضية", "القوة المغناطيسية", "قوة الطفو"], ans: 0, hint: "تظهر بين سطحين متلامسين وتعاكس اتجاه الحركة.", exp: "الاحتكاك قوة تنشأ بين سطحين متلامسين فتعيق الحركة وتحول جزءاً من الطاقة إلى حرارة." },
+  { ch: "التحدي الثالث", domain: "العلوم الفيزيائية", q: "كيف يختلف (الوزن) عن (الكتلة)؟", opts: ["الوزن يعتمد على الجاذبية بينما الكتلة مقدار المادة", "الكتلة تتغير على القمر والوزن ثابت دائماً", "الوزن يُقاس باللترات فقط", "لا فرق بين الكتلة والوزن"], ans: 0, hint: "الكتلة لا تتغير بتغير المكان، أما الوزن فيتأثر بالجاذبية.", exp: "الكتلة مقدار ما يحتويه الجسم من مادة وهي ثابتة، أما الوزن فهو مقدار جذب الجاذبية للجسم." },
+  { ch: "التحدي الثالث", domain: "العلوم الفيزيائية", q: "متى يكون الظل المتكون لجسم معتم أقصر ما يمكن خلال النهار؟", opts: ["عندما تكون الشمس عالية قريباً من منتصف النهار", "عند الغروب مباشرة", "عند شروق الشمس في الصباح الباكر", "في منتصف الليل"], ans: 0, hint: "كلما ارتفعت الشمس في السماء قصر الظل.", exp: "عندما تكون الشمس مرتفعة في السماء يكون الظل قصيراً، ويطول عندما تميل الشمس عند الشروق والغروب." },
+  { ch: "التحدي الثالث", domain: "العلوم الفيزيائية", q: "ما طريقة مناسبة لفصل مخلوط من رمل وحصى بأحجام مختلفة؟", opts: ["الغربلة (باستخدام منخل)", "المغناطيس", "التبخر", "التقطير الحراري"], ans: 0, hint: "فكري في أداة تفصل المواد الصلبة حسب حجم حبيباتها.", exp: "تُستخدم الغربلة لفصل المواد الصلبة ذات الأحجام المختلفة مثل الحصى والرمل." },
+  { ch: "التحدي الثالث", domain: "علوم الأرض", q: "ما السبب الرئيس لحدوث الفصول الأربعة على الأرض؟", opts: ["ميل محور الأرض أثناء دورانها حول الشمس", "تغير بعد الأرض عن الشمس بمقدار النصف كل شهر", "توقف الأرض عن الدوران في الشتاء", "اختفاء القمر في الصيف"], ans: 0, hint: "تذكري ميل محور الأرض ودورتها السنوية حول الشمس.", exp: "تحدث الفصول الأربعة بسبب ميل محور دوران الأرض ودورانها حول الشمس مما يغير زاوية سقوط أشعتها." },
+  { ch: "التحدي الثالث", domain: "علوم الأرض", q: "ماذا تساعدنا (الأحافير) على معرفته عن تاريخ الأرض؟", opts: ["آثار وبقايا كائنات حية عاشت في الماضي", "درجة حرارة الشمس الحالية", "عدد الأقمار الصناعية", "مواعيد المد والجزر اليومية"], ans: 0, hint: "الأحافير بقايا أو آثار كائنات قديمة محفوظة في الصخور.", exp: "الأحافير بقايا أو آثار لمخلوقات قديمة تساعد العلماء على فهم البيئات والكائنات السابقة." },
+  { ch: "التحدي الثالث", domain: "علوم الأرض", q: "أي سلوك يُعد من أفضل طرق ترشيد استهلاك الماء وحماية البيئة؟", opts: ["إغلاق الصنبور أثناء تفريش الأسنان", "ترك الخراطيم مفتوحة طوال اليوم", "إلقاء المخلفات في المجاري المائية", "إهدار الماء دون حاجة"], ans: 0, hint: "السلوك اليومي البسيط يحفظ الموارد الطبيعية.", exp: "إغلاق الصنبور عند عدم الحاجة يقلل الهدر ويسهم في الحفاظ على الموارد المائية." },
+  { ch: "التحدي الثالث", domain: "علم الأحياء", q: "ما الغاز الذي تأخذه النباتات الخضراء من الهواء وتستخدمه مع الماء وضوء الشمس لصنع غذائها؟", opts: ["ثاني أكسيد الكربون", "النيتروجين النقي فقط", "الهيليوم", "الأرجون"], ans: 0, hint: "في عملية البناء الضوئي يمتص النبات غازاً ويطلق الأكسجين.", exp: "تستخدم النباتات ثاني أكسيد الكربون والماء وضوء الشمس في البناء الضوئي لإنتاج الغذاء وإطلاق الأكسجين." },
+  { ch: "التحدي الثالث", domain: "علم الأحياء", q: "ما الصفة المشتركة بين جميع الحيوانات (الفقارية)؟", opts: ["امتلاك عمود فقري", "العيش في الماء فقط", "القدرة على الطيران", "عدم وجود هيكل داخلي"], ans: 0, hint: "الاسم نفسه يدل على الصفة: فقارية.", exp: "الفقاريات حيوانات تمتلك عموداً فقرياً يدعم الجسم ويحمي الحبل الشوكي." },
+  { ch: "التحدي الثالث", domain: "علم الأحياء", q: "ما دور (المحللات) مثل بعض الفطريات والبكتيريا في النظام البيئي؟", opts: ["تحليل بقايا الكائنات الميتة وإعادة موادها للتربة", "افتراس الحيوانات الكبيرة بسرعة", "إنتاج الضوء في السماء", "منع نمو النباتات"], ans: 0, hint: "تعيد العناصر الغذائية إلى التربة لتستفيد منها النباتات.", exp: "تقوم المحللات بتفكيك المواد العضوية الميتة وإعادة العناصر المغذية إلى البيئة." }
+];
+
+let state = {
+  mode: "all",
+  name: "",
+  cls: "رابع (1)",
+  questions: [],
+  idx: 0,
+  score: 0,
+  streak: 0,
+  correctCount: 0,
+  soundOn: true
+};
+
+const STORAGE_KEY = "umm_kulthoom_science_leaderboard_v1";
+
+function playTone(type) {
+  if (!state.soundOn) return;
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    if (type === "ok") {
+      osc.frequency.setValueAtTime(587.33, ctx.currentTime);
+      osc.frequency.setValueAtTime(880, ctx.currentTime + 0.09);
+    } else {
+      osc.frequency.setValueAtTime(240, ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(160, ctx.currentTime + 0.18);
+    }
+    gain.gain.setValueAtTime(0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.23);
+  } catch (e) {}
+}
+
+function toggleSound() {
+  state.soundOn = !state.soundOn;
+  document.getElementById("soundBtn").textContent = state.soundOn ? "الصوت: مفعل" : "الصوت: مكتوم";
+}
+
+function showScreen(name) {
+  ["screenStart", "screenQuiz", "screenResult", "screenBoard"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById("navStartBtn").classList.remove("active");
+  document.getElementById("navBoardBtn").classList.remove("active");
+
+  if (name === "start") {
+    document.getElementById("screenStart").classList.remove("hidden");
+    document.getElementById("navStartBtn").classList.add("active");
+  } else if (name === "quiz") {
+    document.getElementById("screenQuiz").classList.remove("hidden");
+  } else if (name === "result") {
+    document.getElementById("screenResult").classList.remove("hidden");
+  } else if (name === "board") {
+    renderBoard();
+    document.getElementById("screenBoard").classList.remove("hidden");
+    document.getElementById("navBoardBtn").classList.add("active");
+  }
+}
+
+function selectMode(mode, el) {
+  state.mode = mode;
+  document.querySelectorAll(".ch-card").forEach(c => c.classList.remove("selected"));
+  el.classList.add("selected");
+}
+
+function startGame() {
+  const nameInput = document.getElementById("studentName").value.trim();
+  const errBox = document.getElementById("startError");
+  if (!nameInput) {
+    errBox.textContent = "يرجى كتابة اسم الطالبة أولاً لتسجيل النتيجة وإصدار الشهادة.";
+    errBox.classList.remove("hidden");
+    return;
+  }
+  errBox.classList.add("hidden");
+
+  state.name = nameInput;
+  state.cls = document.getElementById("studentClass").value;
+  if (state.mode === "all") {
+    state.questions = [...QUESTIONS];
+  } else if (state.mode === "c1") {
+    state.questions = QUESTIONS.slice(0, 10);
+  } else if (state.mode === "c2") {
+    state.questions = QUESTIONS.slice(10, 20);
+  } else {
+    state.questions = QUESTIONS.slice(20, 30);
+  }
+
+  state.idx = 0;
+  state.score = 0;
+  state.streak = 0;
+  state.correctCount = 0;
+
+  showScreen("quiz");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const total = state.questions.length;
+  const item = state.questions[state.idx];
+
+  document.getElementById("hudName").textContent = state.name;
+  document.getElementById("hudIndex").textContent = `${state.idx + 1} / ${total}`;
+  document.getElementById("hudScore").textContent = state.score;
+  document.getElementById("hudStreak").textContent = state.streak;
+  document.getElementById("progressBar").style.width = `${(state.idx / total) * 100}%`;
+
+  document.getElementById("qDomain").textContent = `${item.ch} • ${item.domain}`;
+  document.getElementById("qText").textContent = item.q;
+
+  document.getElementById("hintBox").classList.add("hidden");
+  document.getElementById("feedbackBox").classList.add("hidden");
+  document.getElementById("nextBtn").classList.add("hidden");
+  document.getElementById("hintBtn").disabled = false;
+
+  const list = document.getElementById("optionsList");
+  list.innerHTML = "";
+  item.opts.forEach((optText, i) => {
+    const btn = document.createElement("button");
+    btn.className = "opt-btn";
+    btn.textContent = optText;
+    btn.onclick = () => checkAnswer(i, btn);
+    list.appendChild(btn);
+  });
+}
+
+function showHint() {
+  const item = state.questions[state.idx];
+  const hintBox = document.getElementById("hintBox");
+  hintBox.textContent = "تلميح: " + item.hint;
+  hintBox.classList.remove("hidden");
+  document.getElementById("hintBtn").disabled = true;
+}
+
+function checkAnswer(chosenIdx, btnEl) {
+  const item = state.questions[state.idx];
+  const allBtns = document.querySelectorAll(".opt-btn");
+  allBtns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById("feedbackBox");
+  fb.classList.remove("hidden", "ok", "bad");
+
+  if (chosenIdx === item.ans) {
+    btnEl.classList.add("correct");
+    state.streak += 1;
+    state.correctCount += 1;
+    const bonus = state.streak >= 3 ? 20 : 0;
+    state.score += 100 + bonus;
+    playTone("ok");
+    fb.classList.add("ok");
+    fb.innerHTML = `<strong>إجابة صحيحة!</strong> (+${100 + bonus} نقطة${bonus ? " مع مكافأة السلسلة" : ""})<br>${item.exp}`;
+  } else {
+    btnEl.classList.add("wrong");
+    allBtns[item.ans].classList.add("correct");
+    state.streak = 0;
+    playTone("bad");
+    fb.classList.add("bad");
+    fb.innerHTML = `<strong>إجابة غير موفقة.</strong> الإجابة الصحيحة هي: <strong>${item.opts[item.ans]}</strong><br>${item.exp}`;
+  }
+
+  document.getElementById("hudScore").textContent = state.score;
+  document.getElementById("hudStreak").textContent = state.streak;
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.textContent = state.idx === state.questions.length - 1 ? "عرض النتيجة والشهادة" : "السؤال التالي";
+  nextBtn.classList.remove("hidden");
+}
+
+function nextQuestion() {
+  if (state.idx < state.questions.length - 1) {
+    state.idx += 1;
+    renderQuestion();
+  } else {
+    finishGame();
+  }
+}
+
+function finishGame() {
+  const total = state.questions.length;
+  const pct = Math.round((state.correctCount / total) * 100);
+  const modeLabels = {
+    all: "الرحلة الشاملة (30 سؤالاً)",
+    c1: "التحدي الأول: مختبر أبطال العلوم",
+    c2: "التحدي الثاني: رحلة مستكشفات العلوم",
+    c3: "التحدي الثالث: تحدي عبقريات العلوم"
+  };
+
+  saveScore({
+    name: state.name,
+    cls: state.cls,
+    mode: modeLabels[state.mode],
+    correct: state.correctCount,
+    total: total,
+    pct: pct,
+    score: state.score,
+    date: new Date().toLocaleDateString("ar-SA")
+  });
+
+  document.getElementById("progressBar").style.width = "100%";
+  document.getElementById("summaryBanner").innerHTML =
+    `أحسنتِ يا <strong>${state.name}</strong> (${state.cls})! أجبتِ بشكل صحيح عن <strong>${state.correctCount}</strong> من أصل <strong>${total}</strong> بنسبة إتقان <strong>${pct}%</strong>، وجمعتِ <strong>${state.score}</strong> نقطة.`;
+
+  document.getElementById("certName").textContent = state.name;
+  document.getElementById("certDetails").textContent =
+    `أتمّت (${modeLabels[state.mode]}) في مادة العلوم للصف الرابع الابتدائي بنسبة إتقان ${pct}% (${state.correctCount}/${total}) وبمجموع ${state.score} نقطة.`;
+
+  showScreen("result");
+}
+
+function getScores() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveScore(entry) {
+  const list = getScores();
+  list.push(entry);
+  list.sort((a, b) => (b.pct - a.pct) || (b.score - a.score));
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 50)));
+}
+
+function resetBoard() {
+  localStorage.removeItem(STORAGE_KEY);
+  renderBoard();
+}
+
+function renderBoard() {
+  const list = getScores();
+  const podium = document.getElementById("podiumBox");
+  const tbody = document.getElementById("boardBody");
+
+  if (!list.length) {
+    podium.innerHTML = `<div class="feedback-box hint" style="grid-column:1/-1;">لا توجد نتائج مسجلة بعد. ابدئي تحدياً جديداً لتظهر المراكز الأولى!</div>`;
+    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:var(--muted);">السجل فارغ حالياً</td></tr>`;
+    return;
+  }
+
+  const medals = [
+    { cls: "pod-1", label: "المركز الأول" },
+    { cls: "pod-2", label: "المركز الثاني" },
+    { cls: "pod-3", label: "المركز الثالث" }
+  ];
+
+  podium.innerHTML = list.slice(0, 3).map((item, idx) => `
+    <div class="pod-card ${medals[idx].cls}">
+      <div class="pod-rank">${medals[idx].label}</div>
+      <div class="pod-name">${escapeHtml(item.name)}</div>
+      <div class="pod-score">${item.pct}% • ${item.score} نقطة (${escapeHtml(item.cls)})</div>
+    </div>
+  `).join("");
+
+  tbody.innerHTML = list.map((item, idx) => `
+    <tr>
+      <td><strong>#${idx + 1}</strong></td>
+      <td>${escapeHtml(item.name)}</td>
+      <td>${escapeHtml(item.cls)}</td>
+      <td>${escapeHtml(item.mode)}</td>
+      <td>${item.pct}% (${item.correct}/${item.total})</td>
+      <td><strong>${item.score}</strong></td>
+    </tr>
+  `).join("");
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+function confirmExit() {
+  showScreen("start");
+}
+
+renderBoard();
+</script>
+</body>
+</html>
